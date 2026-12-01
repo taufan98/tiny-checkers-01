@@ -13,32 +13,32 @@ V=tuple((100+30*k)+(M,K)[k][q]for k in(0,1)for q in range(32))
 W=tuple(-((100+30*k)+(M,K)[k][31-q])for k in(0,1)for q in range(32))
 Z=(V,W);T=10**5
 B=C=G=D=E=Q=L=0
-TT={};n=0;LM=10000;ab=0;hs=[];st=[]
+TT={};n=0;LM=10000;ab=0;hs=[];st=[];kl=[0]*128
 def ju(s,q,k,a,b,o,t,x,v,z,c):
- g=G;y=0
+ y=0
  for d in range(a,b+1):
   l=J[q*4+d]
   if l<0 or o>>l&1:continue
   m=S[q*4+d]
   if not t>>m&1:continue
-  y=1;u=x|1<<m;w=v+100+30*(g>>m&1)
+  y=1;u=x|1<<m;w=v+100+30*(G>>m&1)
   if not k and c>>l&1:z.append((s|l<<5|1024,u,w))
   else:ju(s,l,k,a,b,o&~(1<<m),t&~(1<<m),u,w,z,c)
  if not y and x:z.append((s|q<<5,x,v))
 def gn():
  global B,C,G,D
- u,t=(B,C)if D==0 else(C,B);o=B|C;g=G
+ u,t=(B,C)if D==0 else(C,B);o=B|C
  c=(15,0xF0000000)[D==0];p=[];e=[];m=u
  while m:
-  b=m&-m;q=b.bit_length()-1;m^=b;k=g>>q&1
+  b=m&-m;q=b.bit_length()-1;m^=b;k=G>>q&1
   a,b=(0,3)if k else(0,1)if D==0 else(2,3)
   for d in range(a,b+1):
    l=J[q*4+d]
    if l>=0 and not o>>l&1:
     w=S[q*4+d]
     if t>>w&1:
-     if not k and c>>l&1:p.append((q|l<<5|1024,1<<w,100+30*(g>>w&1)))
-     else:ju(q,l,k,a,b,o&~(1<<w),t&~(1<<w),1<<w,100+30*(g>>w&1),p,c)
+     if not k and c>>l&1:p.append((q|l<<5|1024,1<<w,100+30*(G>>w&1)))
+     else:ju(q,l,k,a,b,o&~(1<<w),t&~(1<<w),1<<w,100+30*(G>>w&1),p,c)
      continue
    y=S[q*4+d]
    if y>=0 and not o>>y&1:e.append((q|y<<5|(1024 if not k and c>>y&1 else 0),0,0))
@@ -73,8 +73,8 @@ def pa(o):
   if k:G|=1<<i
   E+=A_[k*32+i]
  D=0 if s=="b" else 1;Q=int(q)
-def od(v,t):
- return sorted(v,key=lambda z:9000000 if z[0]==t else(5000000+z[2]*10 if z[1] else 0)+hs[D*1024+(z[0]&1023)],reverse=True)
+def od(v,t,p):
+ return sorted(v,key=lambda z:9000000 if z[0]==t else(5000000+z[2]*10 if z[1] else 0)+400000*(z[0]>>10&1)+(300000 if z[0]==kl[p] else 0)+hs[z[0]&1023],reverse=True)
 def ng(d,a,b,p):
  global n,ab
  n+=1
@@ -82,7 +82,7 @@ def ng(d,a,b,p):
  if Q>=40 or L>=400:return 0
  v=gn()
  if not v:return -T+p
- if d<=0 and not v[0][1]:return E if D==0 else -E
+ if d<=0 and not v[0][1]:y=E*(120-(B|C).bit_count())//96;return y if D==0 else -y
  k=(B,C,G,D,Q);e=TT.get(k);t=-1
  if e:
   if e[0]>=d:
@@ -90,14 +90,14 @@ def ng(d,a,b,p):
    if e[2]==2 and e[1]>=b:return e[1]
    if e[2]==3 and e[1]<=a:return e[1]
   t=e[3]
- v=od(v,t);be=-T-1;bm=v[0][0];a0=a
+ v=od(v,t,p);be=-T-1;bm=v[0][0];a0=a
  for z in v:
   mk(z);s=-ng(d-1,-b,-a,p+1);um()
   if ab:return 0
   if s>be:be=s;bm=z[0]
   if s>a:a=s
   if a>=b:
-   if z[1]==0:hs[D*1024+(z[0]&1023)]+=d*d+1
+   if z[1]==0:kl[p]=z[0];hs[z[0]&1023]+=d*d+1
    break
  f=3 if be<=a0 else 2 if be>=b else 1
  TT[k]=(d,be,f,bm)
@@ -106,7 +106,7 @@ def rt(pl):
  global L,hs,n,ab
  L=pl;v=gn()
  if len(v)==1:return v[0]
- hs=[0]*2048;o=list(range(len(v)));s=[0]*len(v);be=v[0]
+ hs=[0]*1024;o=list(range(len(v)));s=[0]*len(v);be=v[0]
  for d in range(1,33):
   n=0;ab=0;a=-T-1;ok=1
   for i in o:
